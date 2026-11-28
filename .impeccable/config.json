@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font-size",
+        "value": "2.75rem",
+        "createdAt": "2026-11-28T17:56:59.944Z",
+        "reason": "assistant: mobile display size already shipped in Hero.tsx and described in DESIGN.md as the lower end of the display range (2.75 to 5.25rem)"
+      }
+    ]
+  }
+}

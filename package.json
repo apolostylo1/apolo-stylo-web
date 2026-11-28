@@ -6,9 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "migrar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/migrar-productos.mts",
+    "migrar:simular": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/migrar-productos.mts --dry-run"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
     "next": "16.2.11",
     "react": "19.2.4",
     "react-dom": "19.2.4",

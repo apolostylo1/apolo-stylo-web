@@ -1,5 +1,6 @@
 import { perfumes } from "@/data/perfumes";
 import { decants } from "@/data/Decants";
+import { nombresDestacados } from "@/data/destacados";
 
 export type TipoProducto = "Perfume" | "Decant";
 
@@ -60,18 +61,8 @@ export function buscarProducto(slug: string) {
   return todosLosProductos.find((p) => p.slug === slug);
 }
 
-const NOMBRES_DESTACADOS = [
-  "Arabians tonka",
-  "9PM",
-  "Hawas Ice",
-  "Odyssey Sky Mandarin",
-  "Le beau le Parfum",
-  "The Kingdom",
-  "Yara Rosa",
-];
-
 // Solo los destacados elegidos que tengan stock.
-export const destacados: Producto[] = NOMBRES_DESTACADOS.map((nombre) =>
+export const destacados: Producto[] = nombresDestacados.map((nombre) =>
   listaPerfumes.find(
     (p) => p.nombre.toLowerCase() === nombre.toLowerCase() && p.stock
   )
@@ -94,6 +85,12 @@ export function relacionados(producto: Producto, cantidad = 4) {
       p.stock
   );
   return [...mismaMarca, ...mismaCategoria].slice(0, cantidad);
+}
+
+// Etiqueta de un decant con su tamaño real, tomado del nombre ("9PM 30ML").
+export function etiquetaDecant(producto: Producto) {
+  const ml = producto.nombre.match(/\b(\d+)\s?ML\b/i)?.[1];
+  return ml ? `Decant ${ml} ml` : "Decant";
 }
 
 // Une un perfume con su decant (y viceversa) cuando comparten nombre base.

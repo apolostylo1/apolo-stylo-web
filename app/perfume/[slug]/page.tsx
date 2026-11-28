@@ -17,6 +17,7 @@ import ProductImage from "@/components/ui/ProductImage";
 import StockBadge from "@/components/ui/StockBadge";
 import {
   buscarProducto,
+  etiquetaDecant,
   formatoPrecio,
   linkWhatsApp,
   mensajeProducto,
@@ -109,7 +110,7 @@ export default async function ProductoPage({ params }: Props) {
               )}
               {esDecant && (
                 <span className="absolute left-4 top-4 rounded-full bg-ink/85 px-3 py-1.5 text-xs font-semibold text-cream">
-                  Decant 5 ml
+                  {etiquetaDecant(producto)}
                 </span>
               )}
             </div>
@@ -126,7 +127,7 @@ export default async function ProductoPage({ params }: Props) {
               <span aria-hidden="true" className="h-3.5 w-px bg-line-strong" />
               <span>{producto.categoria}</span>
               <span aria-hidden="true" className="h-3.5 w-px bg-line-strong" />
-              <span>{esDecant ? "Decant 5 ml" : "Perfume"}</span>
+              <span>{esDecant ? etiquetaDecant(producto) : "Perfume"}</span>
               <span aria-hidden="true" className="h-3.5 w-px bg-line-strong" />
               <StockBadge stock={producto.stock} />
             </div>
@@ -160,7 +161,7 @@ export default async function ProductoPage({ params }: Props) {
                     href={`/perfume/${alternativa.slug}`}
                     className="group text-right text-sm text-cream-muted transition-colors hover:text-cream"
                   >
-                    {alternativa.tipo === "Decant" ? "Probalo en decant 5 ml" : "Ver frasco completo"}
+                    {alternativa.tipo === "Decant" ? `Probalo en ${etiquetaDecant(alternativa).toLowerCase()}` : "Ver frasco completo"}
                     <span className="tabular mt-0.5 flex items-center justify-end gap-1.5 text-cream">
                       {formatoPrecio(alternativa.precio)}
                       <LuArrowRight

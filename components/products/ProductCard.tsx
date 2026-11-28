@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import ProductImage from "@/components/ui/ProductImage";
 import StockBadge from "@/components/ui/StockBadge";
-import { formatoPrecio, nombreVisible, type Producto } from "@/lib/catalogo";
+import { etiquetaDecant, formatoPrecio, nombreVisible, type Producto } from "@/lib/catalogo";
 
 type Props = {
   producto: Producto;
@@ -27,7 +27,7 @@ export default function ProductCard({ producto, priority }: Props) {
         </div>
         {tipo === "Decant" && (
           <span className="absolute left-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-[11px] font-semibold text-cream">
-            Decant 5 ml
+            {etiquetaDecant(producto)}
           </span>
         )}
       </div>

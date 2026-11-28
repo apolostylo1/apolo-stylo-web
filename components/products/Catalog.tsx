@@ -14,7 +14,7 @@ import ProductCard from "./ProductCard";
 
 const TIPOS: { valor: TipoProducto; label: string }[] = [
   { valor: "Perfume", label: "Perfumes" },
-  { valor: "Decant", label: "Decants 5 ml" },
+  { valor: "Decant", label: "Decants" },
 ];
 
 const POR_PAGINA = 12;
