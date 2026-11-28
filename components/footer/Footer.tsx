@@ -1,98 +1,83 @@
-"use client";
+import Link from "next/link";
+import { LuArrowUp } from "react-icons/lu";
+import { SiInstagram, SiWhatsapp } from "react-icons/si";
 
-import { FaWhatsapp, FaInstagram } from "react-icons/fa";
+import { Wordmark } from "@/components/navbar/Navbar";
+import { INSTAGRAM_URL, linkWhatsApp } from "@/lib/catalogo";
+
+const NAVEGACION = [
+  { href: "/#catalogo", label: "Catálogo" },
+  { href: "/promociones", label: "Promociones" },
+  { href: "/#pedidos", label: "Pedidos especiales" },
+];
 
 export default function Footer() {
   return (
-    <footer
-      id="contacto"
-      className="mt-24 border-t border-[#D4AF37]/20 bg-[#0D1117]"
-    >
-      <div className="mx-auto flex max-w-7xl flex-col items-center gap-8 px-6 py-14 md:flex-row md:justify-between">
-        {/* Logo */}
+    <footer id="contacto" className="mt-28 border-t border-line">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
         <div>
-          <h2 className="text-3xl font-bold text-[#D4AF37]">
-            APOLO STYLO
-          </h2>
-
-          <p className="mt-2 text-gray-400">
-            Perfumes árabes y de diseñador originales.
+          <Wordmark />
+          <p className="mt-5 max-w-xs text-sm leading-6 text-cream-muted">
+            Perfumes árabes y de diseñador originales. Envíos a todo el país.
           </p>
         </div>
 
-        <div className="flex flex-col gap-8 md:flex-row md:gap-12">
-          {/* Navegación */}
-          <div>
-            <h3 className="mb-3 font-semibold text-[#D4AF37]">
-              Navegación
-            </h3>
-
-            <ul className="space-y-2 text-gray-400">
-              <li>
-                <a href="#inicio" className="hover:text-[#D4AF37] transition">
-                  Inicio
-                </a>
-              </li>
-
-              <li>
-                <a href="#catalogo" className="hover:text-[#D4AF37] transition">
-                  Catálogo
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#promociones"
-                  className="hover:text-[#D4AF37] transition"
+        <div>
+          <h2 className="text-xs font-semibold text-cream-faint">Navegación</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            {NAVEGACION.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="text-cream-muted transition-colors hover:text-cream"
                 >
-                  Promociones
-                </a>
+                  {link.label}
+                </Link>
               </li>
-            </ul>
-          </div>
+            ))}
+          </ul>
+        </div>
 
-          {/* Contacto */}
-          <div>
-            <h3 className="mb-3 font-semibold text-[#D4AF37]">
-              Contacto
-            </h3>
-
-            <div className="flex gap-4 text-3xl">
+        <div>
+          <h2 className="text-xs font-semibold text-cream-faint">Contacto</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            <li>
               <a
-                href="https://wa.me/5491122823596"
+                href={linkWhatsApp("Buenas, quiero consultar por un perfume.")}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 text-cream-muted transition-colors hover:text-cream"
               >
-                <FaWhatsapp className="text-green-500 transition hover:scale-110" />
+                <SiWhatsapp aria-hidden="true" className="size-4" />
+                WhatsApp · 11 2282-3596
               </a>
-
+            </li>
+            <li>
               <a
-                href="https://www.instagram.com/apolo.stylo?igsh=dm1ucm1jOW9jcjNm"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 text-cream-muted transition-colors hover:text-cream"
               >
-                <FaInstagram className="text-pink-500 transition hover:scale-110" />
+                <SiInstagram aria-hidden="true" className="size-4" />
+                @apolo.stylo
               </a>
-            </div>
-
-            <button
-              onClick={() =>
-                window.scrollTo({
-                  top: 0,
-                  behavior: "smooth",
-                })
-              }
-              className="mt-6 rounded-full border border-[#D4AF37] px-6 py-3 font-semibold text-[#D4AF37] transition hover:bg-[#D4AF37] hover:text-black"
-            >
-              ↑ Volver arriba
-            </button>
-          </div>
+            </li>
+          </ul>
         </div>
       </div>
 
-      <div className="border-t border-[#D4AF37]/10 py-6 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} Apolo Stylo · Todos los derechos
-        reservados.
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-6 text-xs text-cream-faint sm:px-6 lg:px-8">
+          <p>© {new Date().getFullYear()} Apolo Stylo</p>
+          <a
+            href="#top"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-cream"
+          >
+            Volver arriba
+            <LuArrowUp aria-hidden="true" className="size-3.5" />
+          </a>
+        </div>
       </div>
     </footer>
   );

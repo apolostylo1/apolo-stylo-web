@@ -1,0 +1,487 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T17:25:13.860Z",
+  "title": "Design System: Apolo Stylo",
+  "extensions": {
+    "colorMeta": {
+      "gold": {
+        "role": "primary",
+        "displayName": "Oro de Marca",
+        "canonical": "#d4af37",
+        "tonalRamp": [
+          "#110a00",
+          "#322500",
+          "#574200",
+          "#7f6200",
+          "#a78500",
+          "#c6ac5c",
+          "#e4d096",
+          "#fdeec3"
+        ]
+      },
+      "gold-bright": {
+        "role": "primary",
+        "displayName": "Oro Encendido",
+        "canonical": "#e6c65c",
+        "tonalRamp": [
+          "#100a00",
+          "#302500",
+          "#554300",
+          "#7c6300",
+          "#a38616",
+          "#c3ad63",
+          "#e2d09a",
+          "#fbeec6"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Espresso",
+        "canonical": "#14100c",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282624",
+          "#484441",
+          "#6a6561",
+          "#8d8883",
+          "#b1ada9",
+          "#d4d0cd",
+          "#f0eeeb"
+        ]
+      },
+      "ink-raised": {
+        "role": "neutral",
+        "displayName": "Espresso Elevado",
+        "canonical": "#1c1712",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282624",
+          "#484440",
+          "#6a6560",
+          "#8e8882",
+          "#b2ada8",
+          "#d4d0cc",
+          "#f1eeeb"
+        ]
+      },
+      "ink-high": {
+        "role": "neutral",
+        "displayName": "Espresso Alto",
+        "canonical": "#251f18",
+        "tonalRamp": [
+          "#0c0b09",
+          "#292623",
+          "#49443f",
+          "#6b655e",
+          "#8f8880",
+          "#b3ada6",
+          "#d5d0cb",
+          "#f1eeea"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Crema",
+        "canonical": "#f3ebdd",
+        "tonalRamp": [
+          "#0c0b09",
+          "#292621",
+          "#49443d",
+          "#6b655b",
+          "#8f887c",
+          "#b3ada3",
+          "#d5d0c9",
+          "#f1eee8"
+        ]
+      },
+      "cream-muted": {
+        "role": "neutral",
+        "displayName": "Crema Apagada",
+        "canonical": "#c9bda9",
+        "tonalRamp": [
+          "#0d0b08",
+          "#2a261f",
+          "#4b4439",
+          "#6e6556",
+          "#928876",
+          "#b6ad9e",
+          "#d7d0c5",
+          "#f3eee5"
+        ]
+      },
+      "cream-faint": {
+        "role": "neutral",
+        "displayName": "Crema Tenue",
+        "canonical": "#9a8e7c",
+        "tonalRamp": [
+          "#0d0b08",
+          "#2a261f",
+          "#4b443a",
+          "#6e6556",
+          "#938776",
+          "#b6ad9f",
+          "#d7d0c5",
+          "#f3eee5"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "rgb(243 235 221 / 0.1)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#292621",
+          "#49443d",
+          "#6b655b",
+          "#8f887c",
+          "#b3ada3",
+          "#d5d0c9",
+          "#f1eee8"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Línea Marcada",
+        "canonical": "rgb(243 235 221 / 0.2)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#292621",
+          "#49443d",
+          "#6b655b",
+          "#8f887c",
+          "#b3ada3",
+          "#d5d0c9",
+          "#f1eee8"
+        ]
+      },
+      "stage": {
+        "role": "tertiary",
+        "displayName": "Escenario Marfil",
+        "canonical": "#ede6da",
+        "tonalRamp": [
+          "#0c0b09",
+          "#282622",
+          "#48443e",
+          "#6a655d",
+          "#8e887e",
+          "#b2ada5",
+          "#d4d0ca",
+          "#f1eee9"
+        ]
+      },
+      "stage-deep": {
+        "role": "tertiary",
+        "displayName": "Piso del Escenario",
+        "canonical": "#ddd3c3",
+        "tonalRamp": [
+          "#0d0b08",
+          "#292621",
+          "#4a443c",
+          "#6c6559",
+          "#91887a",
+          "#b4ada1",
+          "#d6d0c7",
+          "#f2eee7"
+        ]
+      },
+      "stage-ink": {
+        "role": "tertiary",
+        "displayName": "Tinta de Escenario",
+        "canonical": "#1f1a14",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#282623",
+          "#484440",
+          "#6a655f",
+          "#8e8881",
+          "#b2ada7",
+          "#d4d0cc",
+          "#f1eeea"
+        ]
+      },
+      "stage-ink-muted": {
+        "role": "tertiary",
+        "displayName": "Tinta de Escenario Apagada",
+        "canonical": "#6b5f4f",
+        "tonalRamp": [
+          "#0d0b08",
+          "#2a261f",
+          "#4b443a",
+          "#6f6457",
+          "#938777",
+          "#b6ac9f",
+          "#d7d0c5",
+          "#f3ede6"
+        ]
+      },
+      "stock": {
+        "role": "status",
+        "displayName": "Verde Stock",
+        "canonical": "#8fbf8a",
+        "tonalRamp": [
+          "#060e05",
+          "#1b2b19",
+          "#324d30",
+          "#4c7148",
+          "#6b9766",
+          "#96b992",
+          "#bfdabb",
+          "#e1f5de"
+        ]
+      },
+      "nostock": {
+        "role": "status",
+        "displayName": "Terracota Sin Stock",
+        "canonical": "#d98b7a",
+        "tonalRamp": [
+          "#140705",
+          "#391e18",
+          "#63372e",
+          "#905346",
+          "#bb7364",
+          "#d99d90",
+          "#f4c4ba",
+          "#ffe5dd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titular de portada, nombre en la ficha, título de Promociones. 2.75rem en celular, 3.75rem desde 640px, 4.5rem desde 1024px, 5.25rem desde 1280px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de sección (Catálogo, También te puede gustar). 3rem a 3.75rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombres de producto en tarjetas (1.125rem a 1.25rem) y en el destacado de portada (1.875rem a 2.25rem)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descripciones y bajadas; máximo 60ch en la ficha."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Labels en minúscula de oración, peso 600, crema tenue."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Precios con numerales tabulares, siempre en oro. 1rem a 2.25rem según el contexto."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "APOLO STYLO; el único texto en mayúsculas espaciadas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating",
+        "value": "0 8px 24px rgb(0 0 0 / 0.35)",
+        "purpose": "Sólo el botón flotante de WhatsApp."
+      },
+      {
+        "name": "card-hover-ring",
+        "value": "inset 0 0 0 1px rgb(212 175 55 / 0.6)",
+        "purpose": "Anillo dorado de hover en la tarjeta de producto; reemplaza a la elevación."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #d4af37; outline-offset: 3px",
+        "purpose": "Foco de teclado global."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "La única curva del sistema: cambios de producto, entradas y hovers."
+      },
+      {
+        "name": "swap",
+        "value": "600ms ease-out-expo; opacity 0, blur(6px), translateY(10px) scale(0.985) a reposo",
+        "purpose": "Cambio de producto destacado en el escenario y entrada del escenario en la ficha."
+      },
+      {
+        "name": "rise",
+        "value": "700ms ease-out-expo; opacity 0, translateY(14px) a reposo",
+        "purpose": "Entrada del bloque de texto de portada y ficha."
+      },
+      {
+        "name": "sheet",
+        "value": "380ms ease-out-expo; opacity 0, translateY(-8px) a reposo",
+        "purpose": "Apertura del menú móvil."
+      },
+      {
+        "name": "hover-color",
+        "value": "300ms",
+        "purpose": "Cambios de color de botones, chips y links."
+      },
+      {
+        "name": "hover-ring",
+        "value": "500ms ease-out-expo",
+        "purpose": "Anillos y bordes dorados en hover de tarjetas."
+      },
+      {
+        "name": "hover-zoom",
+        "value": "700ms ease-out-expo, scale(1.04)",
+        "purpose": "Zoom de la foto dentro del escenario en hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animaciones y transiciones a 1ms",
+        "purpose": "Respeta prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario de consulta",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "La acción de WhatsApp de cada pantalla: píldora dorada de 56px con ícono.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41\"/></svg>Consultar por WhatsApp</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 9999px; background: var(--color-gold, #d4af37); color: var(--color-ink, #14100c); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color 300ms; } .ds-btn-primary:hover { background: var(--color-gold-bright, #e6c65c); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-gold, #d4af37); outline-offset: 3px; }"
+    },
+    {
+      "name": "Botón primario con precio",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Variante de la portada y la barra fija móvil: acción a la izquierda, precio tabular a la derecha.",
+      "html": "<a class=\"ds-btn-price\" href=\"#\"><span class=\"ds-btn-price__label\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41\"/></svg>Consultar</span><span class=\"ds-btn-price__amount\">$ 89.900</span></a>",
+      "css": ".ds-btn-price { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-width: 300px; height: 56px; padding: 0 8px 0 24px; border-radius: 9999px; background: var(--color-gold, #d4af37); color: var(--color-ink, #14100c); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color 300ms; } .ds-btn-price:hover { background: var(--color-gold-bright, #e6c65c); } .ds-btn-price__label { display: inline-flex; align-items: center; gap: 10px; } .ds-btn-price__amount { padding: 10px 16px; border-radius: 9999px; background: rgb(20 16 12 / 0.1); font-variant-numeric: tabular-nums lining-nums; } .ds-btn-price:focus-visible { outline: 2px solid var(--color-gold, #d4af37); outline-offset: 3px; }"
+    },
+    {
+      "name": "Botón outline",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Acción secundaria: contorno en línea marcada, borde dorado en hover.",
+      "html": "<a class=\"ds-btn-outline\" href=\"#\">Explorar catálogo completo<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 9999px; border: 1px solid var(--color-line-strong, rgb(243 235 221 / 0.2)); background: transparent; color: var(--color-cream, #f3ebdd); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color 300ms, background-color 300ms; } .ds-btn-outline:hover { border-color: rgb(212 175 55 / 0.6); background: rgb(255 255 255 / 0.03); } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-gold, #d4af37); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chips de selección",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Destacados y categorías; el activo lleva borde oro y fondo oro al 10%.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Todos</button><button class=\"ds-chip\" aria-pressed=\"false\">Árabes</button><button class=\"ds-chip\" aria-pressed=\"false\">Diseñador</button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; flex-wrap: wrap; } .ds-chip { height: 40px; padding: 0 16px; border-radius: 9999px; border: 1px solid var(--color-line-strong, rgb(243 235 221 / 0.2)); background: transparent; color: var(--color-cream-muted, #c9bda9); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 14px; cursor: pointer; transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-chip:hover { border-color: rgb(243 235 221 / 0.4); color: var(--color-cream, #f3ebdd); } .ds-chip[aria-pressed=\"true\"] { border-color: var(--color-gold, #d4af37); background: rgb(212 175 55 / 0.1); color: var(--color-cream, #f3ebdd); } .ds-chip:focus-visible { outline: 2px solid var(--color-gold, #d4af37); outline-offset: 3px; }"
+    },
+    {
+      "name": "Campo de búsqueda",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Píldora de 44px sobre espresso elevado; borde dorado al enfocar.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" placeholder=\"Buscar por nombre o marca\"></label>",
+      "css": ".ds-search { position: relative; display: block; width: 288px; color: var(--color-cream-faint, #9a8e7c); } .ds-search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; } .ds-search input { width: 100%; height: 44px; padding: 0 16px 0 44px; border-radius: 9999px; border: 1px solid var(--color-line-strong, rgb(243 235 221 / 0.2)); background: var(--color-ink-raised, #1c1712); color: var(--color-cream, #f3ebdd); caret-color: var(--color-gold, #d4af37); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 14px; outline: none; transition: border-color 150ms; } .ds-search input::placeholder { color: var(--color-cream-faint, #9a8e7c); } .ds-search input:focus { border-color: rgb(212 175 55 / 0.7); }"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Header fijo translúcido: links a la izquierda, wordmark centrado, consulta a la derecha.",
+      "html": "<nav class=\"ds-nav\"><ul><li><a href=\"#\" aria-current=\"page\">Catálogo</a></li><li><a href=\"#\">Promociones</a></li><li><a href=\"#\">Contacto</a></li></ul><a class=\"ds-nav__mark\" href=\"#\">APOLO <span>STYLO</span></a><a class=\"ds-nav__cta\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41\"/></svg>Consultar</a></nav>",
+      "css": ".ds-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; padding: 0 32px; background: rgb(20 16 12 / 0.8); backdrop-filter: blur(24px); border-bottom: 1px solid var(--color-line, rgb(243 235 221 / 0.1)); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; } .ds-nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; } .ds-nav ul a { color: var(--color-cream-muted, #c9bda9); font-size: 14px; text-decoration: none; transition: color 300ms; } .ds-nav ul a:hover { color: var(--color-cream, #f3ebdd); } .ds-nav ul a[aria-current=\"page\"] { color: var(--color-gold, #d4af37); } .ds-nav__mark { font-family: 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif; font-size: 18px; font-weight: 500; letter-spacing: 0.28em; color: var(--color-cream, #f3ebdd); text-decoration: none; } .ds-nav__mark span { color: var(--color-gold, #d4af37); } .ds-nav__cta { justify-self: end; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 20px; border-radius: 9999px; background: var(--color-gold, #d4af37); color: var(--color-ink, #14100c); font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color 300ms; } .ds-nav__cta svg { width: 16px; height: 16px; } .ds-nav__cta:hover { background: var(--color-gold-bright, #e6c65c); } .ds-nav a:focus-visible { outline: 2px solid var(--color-gold, #d4af37); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tarjeta de producto",
+      "kind": "card",
+      "refersTo": "card-product",
+      "description": "Escenario marfil 4:5 con el frasco apoyado; nombre en Bodoni, precio dorado y stock debajo.",
+      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card__stage\"><div class=\"ds-card__bottle\"></div></div><h3>Khamrah</h3><p class=\"ds-card__meta\">Lattafa · Árabe</p><div class=\"ds-card__row\"><span class=\"ds-card__price\">$ 74.900</span><span class=\"ds-card__stock\"><i></i>En stock</span></div></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; width: 240px; text-decoration: none; font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; } .ds-card__stage { position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: radial-gradient(55% 45% at 50% 28%, rgb(255 255 255 / 0.6) 0%, transparent 70%), radial-gradient(130% 55% at 50% 100%, var(--color-stage-deep, #ddd3c3) 0%, transparent 62%), var(--color-stage, #ede6da); box-shadow: inset 0 0 0 1px transparent; transition: box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-card:hover .ds-card__stage { box-shadow: inset 0 0 0 1px rgb(212 175 55 / 0.6); } .ds-card__bottle { position: absolute; left: 34%; right: 34%; bottom: 9%; top: 30%; border-radius: 10px 10px 6px 6px; background: linear-gradient(160deg, #b98a3c, #6e4a1c); mix-blend-mode: multiply; transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-card:hover .ds-card__bottle { transform: scale(1.04); } .ds-card h3 { margin: 14px 4px 0; font-family: 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif; font-weight: 400; font-size: 20px; line-height: 1.25; color: var(--color-cream, #f3ebdd); transition: color 150ms; } .ds-card:hover h3 { color: var(--color-gold-bright, #e6c65c); } .ds-card__meta { margin: 4px 4px 0; font-size: 12px; color: var(--color-cream-faint, #9a8e7c); } .ds-card__row { display: flex; justify-content: space-between; align-items: center; margin: 12px 4px 0; } .ds-card__price { font-size: 18px; font-weight: 600; color: var(--color-gold, #d4af37); font-variant-numeric: tabular-nums lining-nums; } .ds-card__stock { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--color-stock, #8fbf8a); } .ds-card__stock i { width: 6px; height: 6px; border-radius: 9999px; background: currentColor; } .ds-card:focus-visible { outline: 2px solid var(--color-gold, #d4af37); outline-offset: 3px; }"
+    },
+    {
+      "name": "Escenario con notas",
+      "kind": "custom",
+      "refersTo": "notes-card",
+      "description": "Componente firma: escenario marfil con la tarjeta blanca de notas olfativas en Bodoni itálica.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-stage__notes\"><p class=\"ds-stage__label\">Notas olfativas</p><p class=\"ds-stage__list\">Canela · Dátil · Praliné · Haba tonka · Vainilla</p></div><div class=\"ds-stage__bottle\"></div></div>",
+      "css": ".ds-stage { position: relative; width: 420px; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: radial-gradient(55% 45% at 50% 28%, rgb(255 255 255 / 0.6) 0%, transparent 70%), radial-gradient(130% 55% at 50% 100%, var(--color-stage-deep, #ddd3c3) 0%, transparent 62%), var(--color-stage, #ede6da); } .ds-stage__bottle { position: absolute; left: 38%; right: 38%; bottom: 19%; top: 34%; border-radius: 12px 12px 6px 6px; background: linear-gradient(160deg, #b98a3c, #6e4a1c); mix-blend-mode: multiply; } .ds-stage__notes { position: absolute; right: 12px; top: 12px; width: 208px; padding: 16px; border-radius: 14px; border: 1px solid rgb(0 0 0 / 0.06); background: #fff; } .ds-stage__label { margin: 0; font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 600; color: var(--color-stage-ink-muted, #6b5f4f); } .ds-stage__list { margin: 6px 0 0; font-family: 'Bodoni Moda', Didot, 'Bodoni 72', Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.375; color: var(--color-stage-ink, #1f1a14); }"
+    },
+    {
+      "name": "Panel de precio",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Superficie elevada de la ficha: precio grande dorado, acción y garantías.",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-panel__label\">Precio</p><p class=\"ds-panel__price\">$ 74.900</p><a class=\"ds-panel__cta\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88M20.46 3.49A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41\"/></svg>Consultar por WhatsApp</a></div>",
+      "css": ".ds-panel { width: 380px; padding: 24px; border-radius: 20px; border: 1px solid var(--color-line, rgb(243 235 221 / 0.1)); background: var(--color-ink-raised, #1c1712); font-family: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif; } .ds-panel__label { margin: 0; font-size: 14px; color: var(--color-cream-faint, #9a8e7c); } .ds-panel__price { margin: 4px 0 0; font-size: 36px; font-weight: 600; line-height: 1.1; color: var(--color-gold, #d4af37); font-variant-numeric: tabular-nums lining-nums; } .ds-panel__cta { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; border-radius: 9999px; background: var(--color-gold, #d4af37); color: var(--color-ink, #14100c); font-weight: 600; text-decoration: none; transition: background-color 300ms; } .ds-panel__cta:hover { background: var(--color-gold-bright, #e6c65c); } .ds-panel__cta:focus-visible { outline: 2px solid var(--color-gold, #d4af37); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Mostrador de Noche",
+    "overview": "Una perfumería de noche: el ambiente es oscuro y cálido, color espresso, y cada frasco está parado sobre un escenario marfil propio, iluminado desde arriba y apoyado sobre un piso suave. Lo primero que ve la gente es un frasco real con su precio, no un logo centrado ni una pared de tarjetas iguales. La página se recorre como una vidriera: el producto en luz, el texto en crema, el oro sólo donde hay algo para hacer o para pagar.\n\nLa densidad es de tienda, no de revista: grillas de dos columnas en el celular, cuatro en escritorio, precios grandes y legibles, stock siempre a la vista. La tipografía hace el trabajo de lujo (un Bodoni de alto contraste para nombres y títulos) y la interfaz se queda quieta y prolija (Hanken Grotesk en tamaños chicos, sin mayúsculas forzadas). La profundidad sale de líneas finas y escalones tonales del fondo, casi nunca de sombras.\n\nEl movimiento es uno solo: una salida exponencial (ease-out-expo) para cambios de producto, entradas y hovers. El sistema reemplaza deliberadamente el look anterior azul marino frío (#0D1117) con dorado; el dorado de marca se mantuvo, el fondo se volvió cálido.",
+    "keyCharacteristics": [
+      "Fondo espresso cálido, texto crema, nunca blanco puro sobre oscuro.",
+      "Fotos de producto siempre sobre el escenario marfil, multiplicadas para que el blanco de la foto desaparezca.",
+      "Oro (#d4af37) reservado para acciones, precios, estados activos y dos acentos de marca.",
+      "Bodoni Moda para nombres de perfume y títulos; Hanken Grotesk para todo lo demás.",
+      "Botones en píldora, contenedores con radios de 14 a 24px, bordes de línea fina en crema translúcida.",
+      "Una sola curva de movimiento; respeta `prefers-reduced-motion`."
+    ],
+    "rules": [
+      {
+        "name": "La Regla del Oro que Actúa",
+        "body": "El oro marca lo que se puede tocar o lo que se paga: acciones, precios, estado activo. Fuera de eso, sólo dos acentos de marca (la itálica del titular y \"STYLO\"). Nunca se usa como fondo de una superficie que no sea un botón o un badge.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Escenario Marfil",
+        "body": "Una foto de producto nunca se apoya directo sobre el espresso. Va siempre dentro de un escenario (`stage`), con `mix-blend-multiply` y alineada abajo para que el frasco quede parado sobre el piso.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Nombre en Serif",
+        "body": "Todo nombre de perfume y todo título va en Bodoni Moda; toda la interfaz (botones, chips, campos, precios, labels) va en Hanken Grotesk. No se mezclan.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Precio Tabular",
+        "body": "Todo precio usa numerales tabulares (`.tabular`) en peso 600, para que las cifras se alineen y se lean de un vistazo.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de la Línea, No la Sombra",
+        "body": "Las superficies se separan con un borde fino y un escalón de tono, no con sombra. El hover de una tarjeta enciende un anillo dorado al 60%, no la levanta.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** poner cada foto de producto sobre el escenario marfil, con `mix-blend-multiply` y alineada abajo.",
+      "**Do** usar el oro (#d4af37) para botones de consulta, precios y estados activos, y Oro Encendido (#e6c65c) sólo como su hover.",
+      "**Do** escribir nombres de perfume y títulos en Bodoni Moda, y toda la interfaz en Hanken Grotesk.",
+      "**Do** mostrar el precio con numerales tabulares en peso 600 y el estado de stock junto a él.",
+      "**Do** hacer píldoras de todo lo accionable y separar superficies con bordes de 1px en crema translúcida y escalones de espresso.",
+      "**Do** usar una sola curva de movimiento (`cubic-bezier(0.16, 1, 0.3, 1)`): 300ms para colores, 500ms para anillos y bordes, 600 a 700ms para cambios de producto y entradas.",
+      "**Do** escribir labels en minúscula de oración y peso 600, en crema tenue."
+    ],
+    "donts": [
+      "**Don't** apoyar una foto de producto directamente sobre el fondo espresso.",
+      "**Don't** usar blanco puro para texto sobre el fondo oscuro; el texto es crema (#f3ebdd).",
+      "**Don't** volver al azul marino frío (#0D1117) del sitio anterior.",
+      "**Don't** separar superficies con sombras; la única sombra es la del botón flotante de WhatsApp.",
+      "**Don't** poner labels en mayúsculas con tracking amplio; las mayúsculas espaciadas son exclusivas del wordmark.",
+      "**Don't** usar el oro como fondo de secciones o paneles.",
+      "**Don't** usar un rojo saturado para \"Sin stock\"; el sistema usa terracota (#d98b7a)."
+    ]
+  }
+}

@@ -1,45 +1,49 @@
-import { FaWhatsapp } from "react-icons/fa";
+import { LuArrowRight } from "react-icons/lu";
+import { SiWhatsapp } from "react-icons/si";
+
+import { linkWhatsApp } from "@/lib/catalogo";
 
 export default function SpecialOrder() {
   return (
-    <section className="mx-auto mt-24 max-w-5xl px-6">
-      <div className="rounded-3xl border border-[#D4AF37]/30 bg-[#161B22] p-10 text-center shadow-xl">
-
-        <h2 className="text-3xl font-bold text-[#D4AF37]">
-          ¿No encontrás el perfume que buscás?
-        </h2>
-
-        <p className="mt-6 text-lg leading-8 text-gray-300">
-          Trabajamos también <strong>por pedido</strong>.
-          <br />
-          Si el perfume que buscás no aparece en nuestro catálogo,
-          escribinos por WhatsApp y lo buscamos para vos.
-        </p>
-
-        <div className="mt-8 flex flex-wrap justify-center gap-4 text-gray-300">
-          <span className="rounded-full border border-[#D4AF37]/30 px-4 py-2">
-            ✓ Perfumes árabes
-          </span>
-
-          <span className="rounded-full border border-[#D4AF37]/30 px-4 py-2">
-            ✓ Perfumes de diseñador
-          </span>
-
-          <span className="rounded-full border border-[#D4AF37]/30 px-4 py-2">
-            ✓ Productos originales
-          </span>
+    <section id="pedidos" className="mx-auto mt-28 max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="grid gap-10 rounded-[24px] border border-line bg-ink-raised p-7 sm:p-10 md:grid-cols-[1.3fr_1fr] md:items-center md:gap-16 lg:p-14">
+        <div>
+          <h2 className="font-display text-4xl leading-[1.05] text-cream text-balance sm:text-5xl">
+            ¿No encontrás el perfume que buscás?
+          </h2>
+          <p className="mt-5 max-w-lg text-base leading-7 text-cream-muted">
+            Trabajamos también por pedido. Si no aparece en el catálogo,
+            escribinos por WhatsApp y lo buscamos para vos.
+          </p>
         </div>
 
-        <a
-          href="https://wa.me/5491122823596?text=Buenas,%20quisiera%20consultar%20por%20un%20perfume%20que%20no%20figura%20en%20el%20catálogo."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mx-auto mt-10 inline-flex items-center gap-3 rounded-xl bg-[#D4AF37] px-8 py-4 text-lg font-bold text-black transition hover:scale-105"
-        >
-          <FaWhatsapp size={24} />
-          Consultar por WhatsApp
-        </a>
+        <div className="flex flex-col gap-5">
+          <ul className="grid gap-3 text-sm text-cream-muted">
+            {["Perfumes árabes", "Perfumes de diseñador", "Productos originales"].map(
+              (item) => (
+                <li
+                  key={item}
+                  className="flex items-center justify-between border-b border-line pb-3"
+                >
+                  {item}
+                  <LuArrowRight aria-hidden="true" className="size-4 text-gold/70" />
+                </li>
+              )
+            )}
+          </ul>
 
+          <a
+            href={linkWhatsApp(
+              "Buenas, quisiera consultar por un perfume que no figura en el catálogo."
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-14 items-center justify-center gap-2.5 rounded-full bg-gold px-7 text-base font-semibold text-ink transition-colors duration-300 hover:bg-gold-bright"
+          >
+            <SiWhatsapp aria-hidden="true" className="size-5" />
+            Pedir por WhatsApp
+          </a>
+        </div>
       </div>
     </section>
   );

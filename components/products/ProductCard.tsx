@@ -1,70 +1,51 @@
-"use client";
+import Link from "next/link";
 
-import Image from "next/image";
+import ProductImage from "@/components/ui/ProductImage";
+import StockBadge from "@/components/ui/StockBadge";
+import { formatoPrecio, nombreVisible, type Producto } from "@/lib/catalogo";
 
 type Props = {
-  nombre: string;
-  categoria: string;
-  marca: string;
-  descripcion: string;
-  precio: number;
-  imagen: string;
-  stock?: boolean;
-  onClick: () => void;
+  producto: Producto;
+  priority?: boolean;
 };
 
-export default function ProductCard({
-  nombre,
-  categoria,
-  precio,
-  imagen,
-  stock,
-  onClick,
-}: Props) {
+export default function ProductCard({ producto, priority }: Props) {
+  const { slug, nombre, marca, categoria, precio, imagen, stock, tipo } =
+    producto;
+
   return (
-    <div
-      onClick={onClick}
-      className="cursor-pointer overflow-hidden rounded-2xl border border-[#D4AF37]/20 bg-[#161B22] shadow-lg transition duration-300 hover:-translate-y-2 hover:border-[#D4AF37] hover:shadow-2xl"
-    >
-      {/* Imagen */}
-      <div className="flex h-56 items-center justify-center bg-neutral-100 p-4 sm:h-64 md:h-72">
-        <Image
-          src={imagen}
-          alt={nombre}
-          width={320}
-          height={320}
-          className="max-h-52 w-auto object-contain sm:max-h-60 md:max-h-64"
-        />
+    <Link href={`/perfume/${slug}`} className="group flex flex-col rounded-[18px]">
+      <div className="stage relative aspect-[4/5] overflow-hidden rounded-[18px] ring-1 ring-inset ring-transparent transition duration-500 ease-out-expo group-hover:ring-gold/60">
+        <div className="absolute inset-x-[14%] bottom-[9%] top-[10%]">
+          <ProductImage
+            src={imagen}
+            alt={`${nombreVisible(nombre)} de ${marca}`}
+            sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 90vw"
+            priority={priority}
+            className="transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
+          />
+        </div>
+        {tipo === "Decant" && (
+          <span className="absolute left-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-[11px] font-semibold text-cream">
+            Decant 5 ml
+          </span>
+        )}
       </div>
-      <div className="mt-2">
-  {stock ? (
-    <span className="rounded-full bg-green-600 px-3 py-1 text-sm font-semibold text-white">
-      En stock
-    </span>
-  ) : (
-    <span className="rounded-full bg-red-600 px-3 py-1 text-sm font-semibold text-white">
-      Sin stock
-    </span>
-  )}
-</div>
-      {/* Información */}
-      <div className="space-y-3 p-5 md:p-6">
-        <h3 className="min-h-[60px] text-xl font-bold leading-tight text-[#D4AF37] md:min-h-[70px] md:text-2xl">
-          {nombre}
+
+      <div className="flex flex-1 flex-col px-1 pt-3.5">
+        <h3 className="font-display text-lg leading-tight text-cream text-balance transition-colors group-hover:text-gold-bright sm:text-xl">
+          {nombreVisible(nombre)}
         </h3>
-
-        <p className="text-xs uppercase tracking-widest text-gray-400 md:text-sm">
-          {categoria}
+        <p className="mt-1 text-xs text-cream-faint">
+          {marca} · {categoria}
         </p>
-
-        <p className="text-3xl font-extrabold text-white md:text-4xl">
-          ${precio.toLocaleString("es-AR")}
-        </p>
-
-        <button className="w-full rounded-xl bg-[#D4AF37] py-3 text-sm font-bold text-black transition duration-300 hover:scale-105 hover:bg-yellow-400 md:text-base">
-          Ver detalles
-        </button>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-3">
+          <p className="tabular text-base font-semibold text-gold sm:text-lg">
+            {formatoPrecio(precio)}
+          </p>
+          <StockBadge stock={stock} />
+        </div>
       </div>
-    </div>
+    </Link>
   );
 }
