@@ -9,8 +9,8 @@
     NEXT_PUBLIC_SUPABASE_URL
     SUPABASE_SERVICE_ROLE_KEY   (clave secreta: solo en tu máquina, nunca en Vercel ni en git)
 
-  Se puede correr más de una vez: actualiza por slug y reemplaza las
-  presentaciones de cada producto migrado.
+  Orden: supabase/schema.sql, este script y después supabase/02-panel.sql.
+  Se corre una sola vez: si ya hay productos en Supabase, no hace nada.
 */
 
 import { existsSync } from "node:fs";
@@ -246,6 +246,19 @@ const supabase = createClient(url, claveServicio, {
 function fallar(paso: string, error: { message: string } | null) {
   if (!error) return;
   console.error(`\nError en ${paso}: ${error.message}\n`);
+  process.exit(1);
+}
+
+// La migración se hace una sola vez: con productos cargados pisaría lo que se
+// haya editado en el panel.
+const { count: yaCargados, error: errCuenta } = await supabase
+  .from("productos")
+  .select("id", { count: "exact", head: true });
+fallar("revisar productos", errCuenta);
+if (yaCargados) {
+  console.error(
+    `\nYa hay ${yaCargados} productos en Supabase. No se migra nada: editalos desde /admin.\n`
+  );
   process.exit(1);
 }
 
