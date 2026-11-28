@@ -2,32 +2,27 @@ import Link from "next/link";
 
 import ProductImage from "@/components/ui/ProductImage";
 import StockBadge from "@/components/ui/StockBadge";
-import { etiquetaDecant, formatoPrecio, nombreVisible, type Producto } from "@/lib/catalogo";
+import { formatoPrecio, nombreVisible, type Articulo } from "@/lib/catalogo";
 
-type Props = {
-  producto: Producto;
-  priority?: boolean;
-};
-
-export default function ProductCard({ producto, priority }: Props) {
-  const { slug, nombre, marca, categoria, precio, imagen, stock, tipo } =
-    producto;
+export default function ProductCard({ articulo }: { articulo: Articulo }) {
+  const { href, nombre, marca, categoria, precio, desde, imagen, stock, tipo, etiqueta } =
+    articulo;
 
   return (
-    <Link href={`/perfume/${slug}`} className="group flex flex-col rounded-[18px]">
+    <Link href={href} className="group flex flex-col rounded-[18px]">
       <div className="stage relative aspect-[4/5] overflow-hidden rounded-[18px] ring-1 ring-inset ring-transparent transition duration-500 ease-out-expo group-hover:ring-gold/60">
         <div className="absolute inset-x-[14%] bottom-[9%] top-[10%]">
           <ProductImage
+            key={imagen}
             src={imagen}
             alt={`${nombreVisible(nombre)} de ${marca}`}
             sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 90vw"
-            priority={priority}
             className="transition-transform duration-700 ease-out-expo group-hover:scale-[1.04]"
           />
         </div>
-        {tipo === "Decant" && (
+        {tipo === "decant" && (
           <span className="absolute left-3 top-3 rounded-full bg-ink/85 px-2.5 py-1 text-[11px] font-semibold text-cream">
-            {etiquetaDecant(producto)}
+            {etiqueta}
           </span>
         )}
       </div>
@@ -37,10 +32,11 @@ export default function ProductCard({ producto, priority }: Props) {
           {nombreVisible(nombre)}
         </h3>
         <p className="mt-1 text-xs text-cream-faint">
-          {marca} · {categoria}
+          {[marca, categoria].filter(Boolean).join(" · ")}
         </p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-3">
           <p className="tabular text-base font-semibold text-gold sm:text-lg">
+            {desde && <span className="text-xs font-normal text-cream-faint">Desde </span>}
             {formatoPrecio(precio)}
           </p>
           <StockBadge stock={stock} />

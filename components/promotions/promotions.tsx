@@ -3,18 +3,9 @@ import { LuArrowRight } from "react-icons/lu";
 import { SiWhatsapp } from "react-icons/si";
 
 import ProductImage from "@/components/ui/ProductImage";
-import { promociones } from "@/data/promociones";
-import { formatoPrecio, linkWhatsApp } from "@/lib/catalogo";
+import { formatoPrecio, linkWhatsApp, type Promocion } from "@/lib/catalogo";
 
-export default function Promotions() {
-  const ofertas = promociones.filter(
-    (promo) =>
-      promo.disponible &&
-      promo.precio > 0 &&
-      promo.precioPromo > 0 &&
-      promo.precioPromo < promo.precio
-  );
-
+export default function Promotions({ ofertas }: { ofertas: Promocion[] }) {
   return (
     <section id="promociones" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-24 lg:px-8">
       <div className="grid gap-6 pt-6 lg:grid-cols-[1fr_auto] lg:items-end lg:pt-10">
@@ -59,7 +50,7 @@ export default function Promotions() {
 
             return (
               <article
-                key={producto.nombre}
+                key={producto.id}
                 className="group grid gap-2 rounded-[20px] border border-line bg-ink-raised p-2 transition duration-500 ease-out-expo hover:border-gold/50 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)]"
               >
                 <div className="stage relative aspect-square overflow-hidden rounded-[14px]">
@@ -99,7 +90,7 @@ export default function Promotions() {
                     </p>
 
                     <a
-                      href={linkWhatsApp(mensaje, producto.whatsapp)}
+                      href={linkWhatsApp(mensaje)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-5 flex h-12 items-center justify-center gap-2.5 rounded-full bg-gold px-5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-gold-bright"

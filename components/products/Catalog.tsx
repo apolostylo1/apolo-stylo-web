@@ -3,30 +3,29 @@
 import { useMemo, useState } from "react";
 import { LuChevronDown, LuSearch, LuX } from "react-icons/lu";
 
-import {
-  CATEGORIAS,
-  listaDecants,
-  listaPerfumes,
-  type TipoProducto,
-} from "@/lib/catalogo";
+import { nombreVisible, type Articulo, type TipoPresentacion } from "@/lib/catalogo";
 
 import ProductCard from "./ProductCard";
 
-const TIPOS: { valor: TipoProducto; label: string }[] = [
-  { valor: "Perfume", label: "Perfumes" },
-  { valor: "Decant", label: "Decants" },
+const TIPOS: { valor: TipoPresentacion; label: string }[] = [
+  { valor: "frasco", label: "Perfumes" },
+  { valor: "decant", label: "Decants" },
 ];
 
 const POR_PAGINA = 12;
 
 const ETIQUETA_CATEGORIA: Record<string, string> = {
   Árabe: "Árabes",
-  Diseñador: "Diseñador",
-  Nicho: "Nicho",
 };
 
-export default function Catalog() {
-  const [tipo, setTipo] = useState<TipoProducto>("Perfume");
+type Props = {
+  perfumes: Articulo[];
+  decants: Articulo[];
+  categorias: string[];
+};
+
+export default function Catalog({ perfumes, decants, categorias }: Props) {
+  const [tipo, setTipo] = useState<TipoPresentacion>("frasco");
   const [categoria, setCategoria] = useState("Todos");
   const [marca, setMarca] = useState("Todas");
   const [busqueda, setBusqueda] = useState("");
@@ -40,10 +39,10 @@ export default function Catalog() {
       setLimite(POR_PAGINA);
     };
 
-  const productos = tipo === "Perfume" ? listaPerfumes : listaDecants;
+  const productos = tipo === "frasco" ? perfumes : decants;
 
   const marcas = useMemo(
-    () => [...new Set(productos.map((p) => p.marca))].sort((a, b) => a.localeCompare(b, "es")),
+    () => [...new Set(productos.map((p) => p.marca).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es")),
     [productos]
   );
 
@@ -53,7 +52,7 @@ export default function Catalog() {
       .filter(
         (p) =>
           (!texto ||
-            p.nombre.toLowerCase().includes(texto) ||
+            nombreVisible(p.nombre).toLowerCase().includes(texto) ||
             p.marca.toLowerCase().includes(texto)) &&
           (categoria === "Todos" || p.categoria === categoria) &&
           (marca === "Todas" || p.marca === marca)
@@ -119,7 +118,7 @@ export default function Catalog() {
       {/* Filtros */}
       <div className="mt-10 flex flex-col gap-3 border-y border-line py-4 lg:flex-row lg:items-center">
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
-          {["Todos", ...CATEGORIAS].map((cat) => {
+          {["Todos", ...categorias].map((cat) => {
             const activo = categoria === cat;
             return (
               <button
@@ -196,8 +195,8 @@ export default function Catalog() {
       {filtrados.length > 0 ? (
         <>
           <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
-            {visibles.map((producto) => (
-              <ProductCard key={producto.slug} producto={producto} />
+            {visibles.map((articulo) => (
+              <ProductCard key={articulo.slug} articulo={articulo} />
             ))}
           </div>
           {restantes > 0 && (

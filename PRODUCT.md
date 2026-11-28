@@ -27,12 +27,12 @@ Apolo Stylo es una tienda de perfumes de Argentina. La web es su catálogo y vid
 
 ## Capabilities and Constraints
 
-- **Tipos de catálogo:** perfumes en frasco completo (`data/perfumes.ts`, unos 50, con notas olfativas), decants de 5 ml (`data/Decants.ts`, unos 26) y promociones con precio normal y precio promo (`data/promociones.ts`). Categorías: Árabe y Diseñador (el código también menciona nicho).
-- **Cada producto tiene** nombre, marca, categoría, descripción, precio en pesos, indicador de stock y foto (`public/perfumes/`, `public/decants/`).
+- **Catálogo:** 54 productos. Cada uno tiene una o más presentaciones: frasco o decant (hoy de 5 y 30 ml), con ml, precio, stock y foto propios. La ficha deja elegir la presentación. Hay además promociones con precio normal y precio promo. Categorías: Árabe, Diseñador y Nicho.
+- **Cada producto tiene** nombre, marca, categoría, descripción, notas olfativas, fotos y si es destacado o visible en la tienda.
 - **Pedidos especiales:** si un perfume no está en el catálogo, el cliente lo pide por WhatsApp y la tienda lo consigue.
 - **No hay carrito, checkout ni pago online.** Todas las ventas pasan por WhatsApp.
-- **El contenido del catálogo está en archivos de datos TypeScript** que se editan a mano. No hay CMS.
-- **Tecnología:** Next.js 16 (App Router), React 19, Tailwind CSS 4, react-icons. Rutas: `/` (inicio con el catálogo), `/perfume/[slug]` (una página por producto, generada desde los archivos de datos) y `/promociones`.
+- **El catálogo vive en Supabase** y se edita desde el panel `/admin` (solo usuarios de la tabla `admins`). Los archivos de `data/` quedaron como origen de la migración inicial; la tienda ya no los lee.
+- **Tecnología:** Next.js 16 (App Router), React 19, Tailwind CSS 4, react-icons. Rutas: `/` (inicio con el catálogo), `/perfume/[slug]` (una página por producto) y `/promociones`.
 - **Medios de pago, retiro, costos y plazos de envío** no se publican en la web; se hablan por WhatsApp. No ponerlos en el sitio.
 
 ## Brand Commitments
@@ -43,7 +43,7 @@ Apolo Stylo es una tienda de perfumes de Argentina. La web es su catálogo y vid
 
 ## Evidence on Hand
 
-- Fotos y precios reales de todo el catálogo (ver los archivos de datos y `public/`).
+- Fotos y precios reales de todo el catálogo (en Supabase).
 - Cuenta de Instagram activa y número de WhatsApp.
 - **No hay testimonios, reseñas, cantidad de ventas ni prensa.** No inventar nada de eso.
 

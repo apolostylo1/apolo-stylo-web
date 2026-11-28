@@ -1,26 +1,60 @@
-import { perfumes } from "@/data/perfumes";
-import { decants } from "@/data/Decants";
-import { nombresDestacados } from "@/data/destacados";
+/*
+  Tipos y ayudas del catálogo. Sin acceso a datos: se puede usar en el
+  navegador. Los datos se leen en lib/datos.ts.
+*/
 
-export type TipoProducto = "Perfume" | "Decant";
+export type TipoPresentacion = "frasco" | "decant";
+
+export type Presentacion = {
+  id: string;
+  tipo: TipoPresentacion;
+  ml: number | null;
+  precio: number;
+  stock: boolean;
+  imagen: string;
+};
 
 export type Producto = {
   slug: string;
-  tipo: TipoProducto;
   nombre: string;
+  marca: string;
   categoria: string;
+  descripcion: string;
+  notas: string[];
+  imagenes: string[];
+  destacado: boolean;
+  presentaciones: Presentacion[];
+};
+
+/* Lo que muestra una tarjeta: un producto visto como frasco o como decant. */
+export type Articulo = {
+  slug: string;
+  href: string;
+  nombre: string;
+  marca: string;
+  categoria: string;
+  notas: string[];
+  imagen: string;
+  precio: number;
+  // Hay más de un precio: se muestra "Desde".
+  desde: boolean;
+  stock: boolean;
+  etiqueta: string;
+  tipo: TipoPresentacion;
+};
+
+export type Promocion = {
+  id: string;
+  nombre: string;
   marca: string;
   descripcion: string;
-  notas?: string[];
-  stock: boolean;
   precio: number;
+  precioPromo: number;
   imagen: string;
 };
 
 export const WHATSAPP_NUMERO = "5491122823596";
 export const INSTAGRAM_URL = "https://www.instagram.com/apolo.stylo";
-
-export const CATEGORIAS = ["Árabe", "Diseñador", "Nicho"] as const;
 
 export function crearSlug(texto: string) {
   return texto
@@ -31,97 +65,93 @@ export function crearSlug(texto: string) {
     .replace(/(^-|-$)/g, "");
 }
 
-// Los nombres vienen en mayúsculas; los mostramos en formato título,
-// dejando en mayúsculas siglas y tokens con números (9PM, EDP, 5ML).
+// Los nombres cargados todo en mayúsculas se muestran en formato título,
+// dejando en mayúsculas siglas y tokens con números (9PM, EDP, 100ML). Los que
+// ya vienen escritos con minúsculas se respetan tal cual.
 const SIGLAS = new Set(["EDP", "EDT", "EDC", "XL", "II", "III", "VS"]);
 
 export function nombreVisible(nombre: string) {
+  if (nombre !== nombre.toUpperCase()) return nombre;
   return nombre
     .split(" ")
-    .map((palabra) => {
-      const limpia = palabra.toUpperCase();
-      if (/\d/.test(palabra) || SIGLAS.has(limpia)) return limpia;
-      return palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase();
-    })
+    .map((palabra) =>
+      /\d/.test(palabra) || SIGLAS.has(palabra)
+        ? palabra
+        : palabra.charAt(0) + palabra.slice(1).toLowerCase()
+    )
     .join(" ");
 }
 
-function normalizar(
-  lista: readonly Omit<Producto, "slug" | "tipo">[],
-  tipo: TipoProducto
-): Producto[] {
-  return lista.map((p) => ({ ...p, tipo, slug: crearSlug(p.nombre) }));
+export function etiquetaPresentacion({ tipo, ml }: Pick<Presentacion, "tipo" | "ml">) {
+  return `${tipo === "decant" ? "Decant" : "Frasco"}${ml ? ` ${ml} ml` : ""}`;
 }
 
-export const listaPerfumes: Producto[] = normalizar(perfumes, "Perfume");
-export const listaDecants: Producto[] = normalizar(decants, "Decant");
-export const todosLosProductos: Producto[] = [...listaPerfumes, ...listaDecants];
-
-export function buscarProducto(slug: string) {
-  return todosLosProductos.find((p) => p.slug === slug);
+// Identifica una presentación en el link: /perfume/9pm#decant-30
+export function clavePresentacion({ tipo, ml }: Pick<Presentacion, "tipo" | "ml">) {
+  return ml ? `${tipo}-${ml}` : tipo;
 }
 
-// Solo los destacados elegidos que tengan stock.
-export const destacados: Producto[] = nombresDestacados.map((nombre) =>
-  listaPerfumes.find(
-    (p) => p.nombre.toLowerCase() === nombre.toLowerCase() && p.stock
-  )
-).filter((p): p is Producto => p !== undefined);
+// La que se muestra al abrir la ficha: la primera con stock (frascos antes).
+export function presentacionInicial(producto: Producto) {
+  return producto.presentaciones.find((p) => p.stock) ?? producto.presentaciones[0];
+}
 
-export function relacionados(producto: Producto, cantidad = 4) {
-  const mismaMarca = todosLosProductos.filter(
-    (p) =>
-      p.slug !== producto.slug &&
-      p.tipo === producto.tipo &&
-      p.marca === producto.marca &&
-      p.stock
+export function comoArticulo(producto: Producto, tipo: TipoPresentacion): Articulo | null {
+  const todas = producto.presentaciones.filter((p) => p.tipo === tipo);
+  if (!todas.length) return null;
+  const conStock = todas.filter((p) => p.stock);
+  const opciones = conStock.length ? conStock : todas;
+  const base = opciones.reduce((a, b) => (b.precio < a.precio ? b : a));
+  const tamanios = todas.flatMap((p) => (p.ml ? [p.ml] : []));
+
+  return {
+    slug: producto.slug,
+    href: `/perfume/${producto.slug}#${clavePresentacion(base)}`,
+    nombre: producto.nombre,
+    marca: producto.marca,
+    categoria: producto.categoria,
+    notas: producto.notas,
+    imagen: base.imagen,
+    precio: base.precio,
+    desde: opciones.some((p) => p.precio !== base.precio),
+    stock: conStock.length > 0,
+    etiqueta:
+      tipo === "decant" && tamanios.length
+        ? `${tamanios.length > 1 ? "Decants" : "Decant"} ${tamanios.join(" y ")} ml`
+        : etiquetaPresentacion(base),
+    tipo,
+  };
+}
+
+export function comoArticulos(productos: Producto[], tipo: TipoPresentacion): Articulo[] {
+  return productos.flatMap((p) => comoArticulo(p, tipo) ?? []);
+}
+
+// Como frasco si tiene; si no, como decant.
+export function articuloPrincipal(producto: Producto) {
+  return comoArticulo(producto, "frasco") ?? comoArticulo(producto, "decant");
+}
+
+export function relacionados(producto: Producto, todos: Producto[], cantidad = 4): Articulo[] {
+  const otros = todos.filter((p) => p.slug !== producto.slug);
+  const mismaMarca = otros.filter((p) => p.marca === producto.marca);
+  const mismaCategoria = otros.filter(
+    (p) => p.marca !== producto.marca && p.categoria === producto.categoria
   );
-  const mismaCategoria = todosLosProductos.filter(
-    (p) =>
-      p.slug !== producto.slug &&
-      p.tipo === producto.tipo &&
-      p.categoria === producto.categoria &&
-      p.marca !== producto.marca &&
-      p.stock
-  );
-  return [...mismaMarca, ...mismaCategoria].slice(0, cantidad);
-}
-
-// Etiqueta de un decant con su tamaño real, tomado del nombre ("9PM 30ML").
-export function etiquetaDecant(producto: Producto) {
-  const ml = producto.nombre.match(/\b(\d+)\s?ML\b/i)?.[1];
-  return ml ? `Decant ${ml} ml` : "Decant";
-}
-
-// Une un perfume con su decant (y viceversa) cuando comparten nombre base.
-function nombreBase(nombre: string) {
-  return nombre
-    .toUpperCase()
-    .replace(/\b\d+\s?ML\b/g, "")
-    .trim();
-}
-
-export function versionAlternativa(producto: Producto) {
-  const otroTipo: TipoProducto = producto.tipo === "Perfume" ? "Decant" : "Perfume";
-  return todosLosProductos.find(
-    (p) =>
-      p.tipo === otroTipo &&
-      p.marca === producto.marca &&
-      nombreBase(p.nombre) === nombreBase(producto.nombre)
-  );
+  return [...mismaMarca, ...mismaCategoria]
+    .flatMap((p) => articuloPrincipal(p) ?? [])
+    .filter((a) => a.stock)
+    .slice(0, cantidad);
 }
 
 export function formatoPrecio(precio: number) {
   return `$${precio.toLocaleString("es-AR")}`;
 }
 
-export function linkWhatsApp(mensaje: string, numero = WHATSAPP_NUMERO) {
-  return `https://wa.me/${numero.replace(/\D/g, "")}?text=${encodeURIComponent(
-    mensaje
-  )}`;
+export function linkWhatsApp(mensaje: string) {
+  return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
 }
 
-export function mensajeProducto(producto: Producto) {
-  const tipo = producto.tipo === "Decant" ? "el decant" : "el perfume";
-  return `Buenas, me interesa ${tipo} ${nombreVisible(producto.nombre)} (${formatoPrecio(producto.precio)}).`;
+export function mensajeConsulta(nombre: string, etiqueta: string, precio: number) {
+  return `Buenas, me interesa ${nombreVisible(nombre)}, ${etiqueta.toLowerCase()} (${formatoPrecio(precio)}).`;
 }

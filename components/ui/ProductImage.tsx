@@ -26,7 +26,7 @@ export default function ProductImage({
 }: Props) {
   const [error, setError] = useState(false);
 
-  if (error) {
+  if (error || !src) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-[#8a7d69]">
         <LuPackageSearch aria-hidden="true" className="size-8" />

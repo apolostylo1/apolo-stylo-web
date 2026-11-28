@@ -8,11 +8,11 @@ import { SiWhatsapp } from "react-icons/si";
 import ProductImage from "@/components/ui/ProductImage";
 import StockBadge from "@/components/ui/StockBadge";
 import {
-  destacados,
   formatoPrecio,
   linkWhatsApp,
-  mensajeProducto,
+  mensajeConsulta,
   nombreVisible,
+  type Articulo,
 } from "@/lib/catalogo";
 
 const GARANTIAS = [
@@ -21,9 +21,10 @@ const GARANTIAS = [
   { icono: LuMessageCircle, texto: "Atención personal por WhatsApp" },
 ];
 
-export default function Hero() {
+export default function Hero({ destacados }: { destacados: Articulo[] }) {
   const [indice, setIndice] = useState(0);
-  const producto = destacados[indice];
+  // Si se quita un destacado, el índice puede quedar fuera de la lista.
+  const producto: Articulo | undefined = destacados[indice] ?? destacados[0];
 
   return (
     <section id="inicio" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-24 lg:px-8">
@@ -59,7 +60,7 @@ export default function Hero() {
               </div>
 
               {/* Notas olfativas */}
-              {producto.notas && producto.notas.length > 0 && (
+              {producto.notas.length > 0 && (
                 <div
                   key={`notas-${producto.slug}`}
                   className="absolute right-3 top-3 hidden w-52 animate-swap rounded-[14px] border border-black/[0.06] bg-white p-4 sm:block lg:right-5 lg:top-5 lg:w-56"
@@ -72,7 +73,7 @@ export default function Hero() {
               )}
 
               <Link
-                href={`/perfume/${producto.slug}`}
+                href={producto.href}
                 className="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-black/[0.06] bg-white px-4 py-2 text-xs font-medium text-[#1f1a14] transition-colors hover:bg-[#fbf8f3] lg:bottom-5"
               >
                 Ver ficha completa
@@ -91,7 +92,7 @@ export default function Hero() {
               </h2>
               <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-cream-faint">
                 <span>
-                  {producto.marca} · {producto.categoria}
+                  {[producto.marca, producto.categoria].filter(Boolean).join(" · ")}
                 </span>
                 <span aria-hidden="true" className="h-3 w-px bg-line-strong" />
                 <StockBadge stock={producto.stock} />
@@ -104,7 +105,7 @@ export default function Hero() {
               </legend>
               <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
                 {destacados.map((item, i) => {
-                  const activo = i === indice;
+                  const activo = item.slug === producto.slug;
                   return (
                     <button
                       key={item.slug}
@@ -126,7 +127,9 @@ export default function Hero() {
 
             <div className="mt-5 flex flex-col gap-4 sm:mt-7 sm:flex-row sm:items-center sm:gap-6">
               <a
-                href={linkWhatsApp(mensajeProducto(producto))}
+                href={linkWhatsApp(
+                  mensajeConsulta(producto.nombre, producto.etiqueta, producto.precio)
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-14 items-center justify-between gap-6 rounded-full bg-gold pl-6 pr-2 text-base font-semibold text-ink transition-colors duration-300 hover:bg-gold-bright sm:min-w-[300px]"
