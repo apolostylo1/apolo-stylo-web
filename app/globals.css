@@ -70,8 +70,15 @@
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
+  /* Alto del header: una fila en celular, dos desde 768px. */
   scroll-padding-top: 5.5rem;
   background: var(--color-ink);
+}
+
+@media (min-width: 48rem) {
+  html {
+    scroll-padding-top: 8rem;
+  }
 }
 
 body {

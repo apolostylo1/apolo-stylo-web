@@ -59,7 +59,7 @@ export default function FichaProducto({ producto }: { producto: Producto }) {
     <>
       <article className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16">
         {/* Escenario */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="lg:sticky lg:top-32 lg:self-start">
           <div className="stage relative aspect-square overflow-hidden rounded-[24px] sm:aspect-[4/3] lg:aspect-[5/6]">
             {/* La capa animada lleva su propio fondo para que el blend funcione. */}
             <div key={actual.imagen} className="stage absolute inset-0 animate-swap">

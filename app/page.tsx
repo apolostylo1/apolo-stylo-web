@@ -1,5 +1,6 @@
 import Navbar from "@/components/navbar/Navbar";
 import Hero from "@/components/hero/Hero";
+import Beneficios from "@/components/hero/Beneficios";
 import Catalog from "@/components/products/Catalog";
 import SpecialOrder from "@/components/SpecialOrder";
 import WhatsappButton from "@/components/whatsapp/WhatsappButton";
@@ -21,6 +22,7 @@ export default async function Home() {
       <Navbar />
       <main>
         <Hero destacados={destacados} />
+        <Beneficios />
         <Catalog
           perfumes={comoArticulos(productos, "frasco")}
           decants={comoArticulos(productos, "decant")}

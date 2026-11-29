@@ -21,9 +21,9 @@ OWN-WORLD: Espresso-black ground (#14100C family), cream text (#F3EBDD), gold #D
 
 STORY: The visitor understands this is a store of original Arab, designer and niche fragrances, sees real bottles with prices and stock, believes it's careful and trustworthy, and taps WhatsApp about a specific product.
 
-FIRST VIEWPORT: Desktop: left column, a large serif headline "Encontrá tu aroma ideal", one line of copy, the selected product name and meta, the featured-scent chips, then a gold "Consultar" pill with the price and a "Ver catálogo completo" text link. Right: the selected featured bottle on the ivory stage, with its notes card. Mobile: wordmark bar, headline, a one-line identity statement, the stage, name, chips and a full-width gold CTA, all above the fold.
+FIRST VIEWPORT (2026-11-29, pinned by the user's brief): Header with centered wordmark, links row below and WhatsApp on the right. Left: serif H1 "Encontrá tu aroma ideal.", one line of copy, gold "Ver promociones" and outline "Ver catálogo completo". Right: featured carousel on the ivory stage with name, price, stock and a discreet "Consultar" link below. Benefits strip right under the hero. Mobile order: header, headline, buttons, featured, benefits.
 
-FORM: Editorial product showcase (pinned by the user's reference image). Signature interaction: the featured-scent chips swap the bottle, name, notes and price with a soft crossfade. Motion grammar: one exponential ease-out on swaps and hovers, nothing else.
+FORM: Editorial product showcase (pinned by the user's reference images, structure only). Signature interaction: the featured carousel (arrows or swipe) swaps bottle, name and price with a soft crossfade. Motion grammar: one exponential ease-out on swaps and hovers, nothing else.
 seed: none (pinned): "SaaS tecnológico moderno-minimalista, oscuro, premium" + reference "igualar la sensación visual, estilo, composición y nivel de detalle"; user chose "Oscuro cálido" and "Página propia".
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

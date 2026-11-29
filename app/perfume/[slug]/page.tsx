@@ -69,7 +69,7 @@ export default async function ProductoPage(props: Props) {
     <div id="top" className="flex-1 pb-24 lg:pb-0">
       <Navbar />
 
-      <main className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-24 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-32 lg:px-8">
         <Link
           href="/#catalogo"
           className="mt-4 inline-flex items-center gap-2 text-sm text-cream-faint transition-colors hover:text-cream"

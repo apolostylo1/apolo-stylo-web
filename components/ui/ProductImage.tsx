@@ -41,7 +41,7 @@ export default function ProductImage({
       alt={alt}
       fill
       sizes={sizes}
-      priority={priority}
+      preload={priority}
       onError={() => setError(true)}
       className={`object-contain object-bottom mix-blend-multiply ${className}`}
     />

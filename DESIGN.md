@@ -209,9 +209,9 @@ Una paleta de ambiente oscuro y cálido con un único acento dorado y un escenar
 
 ## Layout
 
-Contenedor centrado de 80rem (`max-w-7xl`) con márgenes laterales de 16px, 24px desde 640px y 32px desde 1024px. El header es fijo, de 64px (72px desde 768px), así que el contenido arranca con 80 a 96px de aire arriba y el scroll a anclas deja 5.5rem de margen.
+Contenedor centrado de 80rem (`max-w-7xl`) con márgenes laterales de 16px, 24px desde 640px y 32px desde 1024px. El header es fijo, de 64px (109px desde 768px), así que el contenido arranca con 80px de aire arriba (128 a 140px desde 768px) y el scroll a anclas deja 5.5rem de margen (8rem desde 768px).
 
-La portada en escritorio es una grilla de dos columnas (texto 1fr, escenario 1.05fr) con 64px de separación: titular arriba a la izquierda, producto seleccionado y acciones en la fila del medio, escenario ocupando las tres filas a la derecha. En celular se apila: titular, escenario, nombre, chips y botón de ancho completo. La ficha de producto invierte la proporción (escenario 1.05fr a la izquierda, fijo con `sticky` a 7rem, información a la derecha).
+La portada, desde 768px, son dos columnas iguales: a la izquierda titular, bajada y dos botones (primario "Ver promociones" y outline "Ver catálogo completo", con borde crema al 40%); a la derecha el carrusel de destacados. Debajo, la franja de beneficios en tres columnas. En celular se apila: titular, botones, destacado y beneficios. La ficha de producto invierte la proporción (escenario 1.05fr a la izquierda, fijo con `sticky` a 8rem, información a la derecha).
 
 Grilla de catálogo: 2 columnas en celular (12px de separación), 3 desde 768px, 4 desde 1280px (20px de separación). Promociones: 1 columna, 2 desde 768px. Las secciones se separan con 96px a 128px (`mt-24`/`mt-32`), 112px antes del footer y de pedidos especiales.
 
@@ -239,15 +239,15 @@ Los bordes son siempre de 1px. Los escenarios recortan su contenido (`overflow-h
 Píldoras firmes y cálidas; el dorado lleva la acción y el resto se retira.
 - **Shape:** píldora completa (9999px).
 - **Primary:** fondo oro, texto espresso en 600, con el ícono de WhatsApp a la izquierda. Tres alturas: 56px para la acción principal de una pantalla (portada, ficha, pedidos especiales, menú móvil), 48px en las tarjetas de promoción, 40 a 44px en el header y estados vacíos.
-- **Primary con precio:** variante de la acción principal (portada y barra fija en celular): "Consultar" a la izquierda y el precio tabular en una píldora interna de espresso al 10% a la derecha, separados con `justify-between`.
+- **Primary con precio:** variante de la acción principal en la barra fija de la ficha en celular: "Consultar" a la izquierda y el precio tabular en una píldora interna de espresso al 10% a la derecha, separados con `justify-between`.
 - **Hover / Focus:** el fondo pasa a Oro Encendido en 300ms. El foco de teclado en todo el sitio es un contorno dorado de 2px a 3px de distancia.
 - **Outline:** borde Línea Marcada, texto crema, 48px de alto, 24px de padding; en hover el borde pasa a oro al 60%. Se usa para "Ver más productos" y "Explorar catálogo completo".
 - **Link de texto:** crema o crema apagada con flecha; en hover pasa a crema u Oro Encendido y la flecha se corre 2px.
 
 ### Chips
 - **Style:** píldora de 40px, borde Línea Marcada, texto crema apagada en 0.875rem.
-- **State:** activo con borde oro, fondo oro al 10% y texto crema, marcado con `aria-pressed`. Hover inactivo: borde crema al 40% y texto crema. Se usan para los destacados de la portada (que cambian el frasco) y para filtrar categorías.
-- **Segmento:** "Perfumes / Decants 5 ml" es un grupo dentro de un contorno píldora con 4px de padding; el segmento activo es oro macizo con texto espresso.
+- **State:** activo con borde oro, fondo oro al 10% y texto crema, marcado con `aria-pressed`. Hover inactivo: borde crema al 40% y texto crema. Se usan para filtrar categorías y, en la ficha, para elegir la presentación.
+- **Segmento:** "Perfumes / Decants" es un grupo dentro de un contorno píldora con 4px de padding; el segmento activo es oro macizo con texto espresso.
 
 ### Cards / Containers
 - **Tarjeta de producto:** escenario marfil 4:5 con radio de 18px, el frasco ocupa el centro y se apoya abajo; debajo, sin caja, nombre en Bodoni, marca · categoría en crema tenue, precio dorado y estado de stock. En hover: anillo interno dorado al 60% (500ms), la foto escala a 1.04 (700ms) y el nombre pasa a Oro Encendido. Toda la tarjeta es un link a la ficha.
@@ -260,8 +260,8 @@ Píldoras firmes y cálidas; el dorado lleva la acción y el resto se retira.
 - **Focus:** el borde pasa a oro al 70%; el cursor de texto es dorado.
 
 ### Navigation
-- **Header:** fijo, espresso al 80% con desenfoque y borde inferior Línea. En escritorio, grilla de tres columnas: links a la izquierda, wordmark centrado, botón "Consultar" a la derecha. Links en crema apagada 0.875rem; hover crema; página actual en oro (`aria-current`).
-- **Mobile:** wordmark a la izquierda y botón de menú circular de 40px con borde Línea Marcada. El menú se despliega como una hoja de alto completo (animación `sheet`, 380ms) con links en Bodoni 1.875rem separados por divisores Línea, y un botón primario de 56px al pie.
+- **Header:** fijo, espresso al 80% con desenfoque y borde inferior Línea. Desde 768px, dos filas (109px en total): wordmark centrado con el botón dorado "WhatsApp" de 44px a la derecha, y debajo los links centrados. Links en crema apagada 0.875rem; hover crema; página actual en oro (`aria-current`).
+- **Mobile:** una fila de 64px: botón de menú circular de 44px a la izquierda, wordmark centrado y botón dorado circular de WhatsApp de 44px a la derecha, siempre visible. El menú se despliega como una hoja de alto completo (animación `sheet`, 380ms) con links en Bodoni 1.875rem separados por divisores Línea, y un botón primario de 56px al pie.
 
 ### Escenario (Signature Component)
 El escenario marfil es la pieza que define el sistema. Brillo radial blanco arriba, piso radial más oscuro abajo, base marfil; la foto (con fondo blanco) se multiplica encima y se alinea abajo. Sobre él flotan piezas blancas de 14px de radio con un borde negro al 6%: la tarjeta de notas olfativas (label en Tinta de Escenario Apagada, notas en Bodoni itálica en Tinta de Escenario) y la píldora "Ver ficha completa". En la portada, al cambiar de destacado, el escenario y el texto se cruzan con la animación `swap` (600ms: opacidad, desenfoque de 6px, 10px de subida y escala 0.985); la capa animada lleva su propio fondo de escenario para que el multiplicado funcione durante el fundido.

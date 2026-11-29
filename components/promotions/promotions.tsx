@@ -7,7 +7,7 @@ import { formatoPrecio, linkWhatsApp, type Promocion } from "@/lib/catalogo";
 
 export default function Promotions({ ofertas }: { ofertas: Promocion[] }) {
   return (
-    <section id="promociones" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-24 lg:px-8">
+    <section id="promociones" className="mx-auto max-w-7xl px-4 pt-20 sm:px-6 md:pt-32 lg:px-8">
       <div className="grid gap-6 pt-6 lg:grid-cols-[1fr_auto] lg:items-end lg:pt-10">
         <div>
           <h1 className="font-display text-5xl leading-[0.98] tracking-[-0.02em] text-cream text-balance sm:text-6xl lg:text-7xl">
