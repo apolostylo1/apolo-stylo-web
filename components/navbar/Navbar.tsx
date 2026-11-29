@@ -8,6 +8,7 @@ import { LuMenu, LuX } from "react-icons/lu";
 import { SiWhatsapp } from "react-icons/si";
 
 import { linkWhatsApp } from "@/lib/catalogo";
+import EnlaceSeccion from "@/components/ui/EnlaceSeccion";
 
 const LINKS = [
   { href: "/#catalogo", label: "Catálogo" },
@@ -96,13 +97,13 @@ export default function Navbar() {
         <ul className="hidden h-11 items-start justify-center gap-10 text-sm text-cream-muted md:flex">
           {LINKS.map((link) => (
             <li key={link.href}>
-              <Link
+              <EnlaceSeccion
                 href={link.href}
                 aria-current={esActivo(link.href) ? "page" : undefined}
                 className="inline-flex h-9 items-center transition-colors duration-300 hover:text-cream aria-[current=page]:text-gold"
               >
                 {link.label}
-              </Link>
+              </EnlaceSeccion>
             </li>
           ))}
         </ul>
@@ -116,14 +117,14 @@ export default function Navbar() {
           <ul className="divide-y divide-line">
             {LINKS.map((link) => (
               <li key={link.href}>
-                <Link
+                <EnlaceSeccion
                   href={link.href}
                   onClick={() => setMenuAbierto(false)}
                   aria-current={esActivo(link.href) ? "page" : undefined}
                   className="flex items-center justify-between py-5 font-display text-3xl text-cream transition-colors hover:text-gold aria-[current=page]:text-gold"
                 >
                   {link.label}
-                </Link>
+                </EnlaceSeccion>
               </li>
             ))}
           </ul>

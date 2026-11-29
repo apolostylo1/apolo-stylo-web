@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 
+import EnlaceSeccion from "@/components/ui/EnlaceSeccion";
 import type { Articulo } from "@/lib/catalogo";
 
 import Destacados from "./Destacados";
@@ -31,16 +32,16 @@ export default function Hero({ destacados }: { destacados: Articulo[] }) {
             >
               Ver promociones
             </Link>
-            <Link
+            <EnlaceSeccion
               href="/#catalogo"
               className="group inline-flex h-[52px] flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-full border border-cream/40 px-3.5 text-sm font-semibold text-cream transition-colors duration-300 hover:border-gold hover:text-gold-bright sm:flex-none sm:px-8 md:flex-auto lg:flex-none sm:text-base lg:h-14"
             >
-              Ver catálogo completo
+              Ver catálogo
               <LuArrowRight
                 aria-hidden="true"
                 className="hidden size-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5 sm:block"
               />
-            </Link>
+            </EnlaceSeccion>
           </div>
         </div>
 

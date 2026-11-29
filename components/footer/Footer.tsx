@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { LuArrowUp } from "react-icons/lu";
 import { SiInstagram, SiWhatsapp } from "react-icons/si";
 
 import { Wordmark } from "@/components/navbar/Navbar";
+import EnlaceSeccion from "@/components/ui/EnlaceSeccion";
 import { INSTAGRAM_URL, linkWhatsApp } from "@/lib/catalogo";
 
 const NAVEGACION = [
@@ -27,12 +27,12 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm">
             {NAVEGACION.map((link) => (
               <li key={link.href}>
-                <Link
+                <EnlaceSeccion
                   href={link.href}
                   className="text-cream-muted transition-colors hover:text-cream"
                 >
                   {link.label}
-                </Link>
+                </EnlaceSeccion>
               </li>
             ))}
           </ul>
