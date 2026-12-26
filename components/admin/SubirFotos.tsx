@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { LuArrowLeft, LuArrowRight, LuTrash2, LuUpload } from "react-icons/lu";
 
+import { optimizarFoto } from "@/lib/optimizar-foto";
 import { createClient } from "@/lib/supabase/client";
 
 const EXTENSION: Record<string, string> = {
@@ -12,6 +13,7 @@ const EXTENSION: Record<string, string> = {
   "image/webp": "webp",
   "image/avif": "avif",
 };
+// Límite del bucket. Se controla después de achicar la foto.
 const MAXIMO = 5 * 1024 * 1024;
 
 type Props = {
@@ -33,17 +35,17 @@ export default function SubirFotos({ fotos, onChange, onSubiendo, carpeta, una }
     try {
       const bucket = createClient().storage.from("productos");
       for (const archivo of una ? archivos.slice(0, 1) : archivos) {
-        const ext = EXTENSION[archivo.type];
-        if (!ext) {
+        if (!EXTENSION[archivo.type]) {
           fallas.push(`${archivo.name}: usá JPG, PNG, WebP o AVIF.`);
           continue;
         }
-        if (archivo.size > MAXIMO) {
-          fallas.push(`${archivo.name}: pesa más de 5 MB.`);
+        const foto = await optimizarFoto(archivo);
+        if (foto.size > MAXIMO) {
+          fallas.push(`${archivo.name}: pesa más de 5 MB y no se pudo achicar.`);
           continue;
         }
-        const ruta = `${carpeta}/${crypto.randomUUID()}.${ext}`;
-        const { error } = await bucket.upload(ruta, archivo, { contentType: archivo.type });
+        const ruta = `${carpeta}/${crypto.randomUUID()}.${EXTENSION[foto.type]}`;
+        const { error } = await bucket.upload(ruta, foto, { contentType: foto.type });
         if (error) {
           fallas.push(`${archivo.name}: no se pudo subir. Probá de nuevo.`);
           continue;
@@ -127,7 +129,7 @@ export default function SubirFotos({ fotos, onChange, onSubiendo, carpeta, una }
         </li>
       </ul>
       <p className="mt-2 text-xs text-cream-faint">
-        JPG, PNG, WebP o AVIF de hasta 5 MB. Con fondo blanco se ven mejor en la tienda.
+        JPG, PNG, WebP o AVIF. Se achican solas al subirlas. Con fondo blanco se ven mejor en la tienda.
       </p>
       <div role="alert" className="text-sm text-nostock">
         {errores.map((e) => (
