@@ -25,7 +25,7 @@ export function Wordmark({ className = "" }: { className?: string }) {
       className={`flex items-center gap-2.5 ${className}`}
     >
       <Image
-        src="/logo.png"
+        src="/logo-128.png"
         alt=""
         width={64}
         height={64}
